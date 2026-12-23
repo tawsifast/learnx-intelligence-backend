@@ -1,7 +1,7 @@
-export type Role = "student" | "instructor" | "admin";
+export type Role = "student" | "teacher" | "admin";
 
 export interface JwtUserPayload {
-  id: number;
+  id: string;
   role: Role;
 }
 

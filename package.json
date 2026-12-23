@@ -9,7 +9,8 @@
     "build": "tsc",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "test": "tsx --test tests/intelligence.test.ts",
     "postinstall": "prisma skills sync || exit 0"
   },
   "keywords": [],

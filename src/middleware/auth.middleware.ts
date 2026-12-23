@@ -4,11 +4,7 @@ import config from "../config";
 import type { Role } from "../types";
 import { AppError } from "../utils/AppError";
 
-const VALID_ROLES: ReadonlySet<Role> = new Set([
-  "student",
-  "instructor",
-  "admin",
-]);
+const VALID_ROLES: ReadonlySet<Role> = new Set(["student", "teacher", "admin"]);
 
 const isRole = (value: unknown): value is Role =>
   typeof value === "string" && VALID_ROLES.has(value as Role);
@@ -32,12 +28,18 @@ const auth = (...roles: Role[]) => {
     }
 
     try {
+      if (!config.jwt_secret) {
+        next(new AppError(500, "Server authentication configuration error"));
+        return;
+      }
+
       const decoded = jwt.verify(token, config.jwt_secret) as JwtPayload;
 
       if (
         typeof decoded !== "object" ||
         decoded === null ||
-        typeof decoded.id !== "number" ||
+        typeof decoded.id !== "string" ||
+        decoded.id.length === 0 ||
         !isRole(decoded.role)
       ) {
         next(new AppError(401, "Unauthorized access"));
